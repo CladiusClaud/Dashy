@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DASHY 💙 The Official Shrine</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a2e;
+      color: #e0e0ff;
+      font-family: 'Comic Neue', cursive, sans-serif;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='24' font-size='24'>🐾</text></svg>") 4 4, auto;
+    }
+
+    /* Floating sparkles */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 20px;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.6;
+      z-index: 0;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      50% { transform: translateY(-30px) rotate(180deg); opacity: 1; }
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(4rem, 12vw, 10rem);
+      color: #7eb8ff;
+      text-shadow:
+        0 0 20px rgba(126, 184, 255, 0.5),
+        0 0 60px rgba(126, 184, 255, 0.3),
+        4px 4px 0 #1a1a4e;
+      letter-spacing: 0.05em;
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { text-shadow: 0 0 20px rgba(126,184,255,0.5), 0 0 60px rgba(126,184,255,0.3), 4px 4px 0 #1a1a4e; }
+      50% { text-shadow: 0 0 40px rgba(126,184,255,0.8), 0 0 100px rgba(126,184,255,0.5), 4px 4px 0 #1a1a4e; }
+    }
+
+    .hero .subtitle {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      color: #b0b0d0;
+      margin-top: 0.5rem;
+      font-weight: 700;
+    }
+
+    .hero .tagline {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: #8888bb;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    .arrow-down {
+      margin-top: 3rem;
+      font-size: 2rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(15px); }
+    }
+
+    /* Traits ticker */
+    .ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, #1a1a4e, #2a2a6e, #1a1a4e);
+      padding: 1rem 0;
+      position: relative;
+      z-index: 1;
+    }
+    .ticker {
+      display: flex;
+      width: max-content;
+      animation: scroll-left 20s linear infinite;
+    }
+    .ticker span {
+      font-family: 'Bangers', cursive;
+      font-size: 1.5rem;
+      color: #7eb8ff;
+      padding: 0 2rem;
+      white-space: nowrap;
+    }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Photo collage */
+    .collage-section {
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .collage-section h2 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2rem, 5vw, 4rem);
+      text-align: center;
+      color: #7eb8ff;
+      margin-bottom: 2rem;
+      text-shadow: 3px 3px 0 #1a1a4e;
+    }
+
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .collage-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: #1a1a4e;
+      border: 3px solid #2a2a6e;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .collage-item:nth-child(3n+1) { aspect-ratio: 4/5; }
+    .collage-item:nth-child(3n+2) { aspect-ratio: 1; }
+    .collage-item:nth-child(3n) { aspect-ratio: 5/4; }
+
+    .collage-item:hover {
+      transform: rotate(var(--hover-rotate, 2deg)) scale(1.08);
+      border-color: #7eb8ff;
+      box-shadow: 0 0 30px rgba(126, 184, 255, 0.4);
+      z-index: 10;
+    }
+
+    .collage-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .collage-item .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(10, 10, 46, 0.95));
+      padding: 2rem 0.8rem 0.8rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .collage-item:hover .caption { opacity: 1; }
+
+    /* Placeholder for photos not yet added */
+    .placeholder {
+      font-size: 4rem;
+      opacity: 0.3;
+      animation: wiggle 2s ease-in-out infinite;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* About section */
+    .about {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .about h2 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #7eb8ff;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      text-shadow: 3px 3px 0 #1a1a4e;
+    }
+
+    .trait-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .trait-card {
+      background: linear-gradient(135deg, #1a1a4e, #2a2a6e);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      border: 2px solid #3a3a7e;
+      transition: all 0.3s;
+    }
+    .trait-card:hover {
+      border-color: #7eb8ff;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(126, 184, 255, 0.2);
+    }
+    .trait-card .emoji { font-size: 3rem; margin-bottom: 0.5rem; }
+    .trait-card h3 { font-family: 'Bangers', cursive; color: #7eb8ff; font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .trait-card p { color: #9999cc; font-size: 0.95rem; line-height: 1.5; }
+
+    /* Stats section */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      padding: 3rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat .number {
+      font-family: 'Bangers', cursive;
+      font-size: 3.5rem;
+      color: #7eb8ff;
+      text-shadow: 2px 2px 0 #1a1a4e;
+    }
+    .stat .label {
+      color: #8888bb;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem;
+      color: #5555aa;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+    }
+    footer .paw-trail {
+      font-size: 1.5rem;
+      letter-spacing: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Meow sound effect button */
+    .meow-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4a4a9e, #7eb8ff);
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 100;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(126, 184, 255, 0.4);
+    }
+    .meow-btn:hover {
+      transform: scale(1.2) rotate(10deg);
+    }
+    .meow-popup {
+      position: fixed;
+      pointer-events: none;
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      color: #7eb8ff;
+      z-index: 99;
+      animation: meow-float 1.5s ease-out forwards;
+    }
+    @keyframes meow-float {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+    }
+
+    /* Game overlay */
+    .game-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 5, 20, 0.97);
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .game-overlay.active { display: flex; }
+    .game-overlay canvas {
+      border: 3px solid #7eb8ff;
+      border-radius: 8px;
+      box-shadow: 0 0 40px rgba(126, 184, 255, 0.3);
+    }
+    .game-title {
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      color: #7eb8ff;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px rgba(126, 184, 255, 0.5);
+    }
+    .game-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 2rem;
+      color: #7eb8ff;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: 'Bangers', cursive;
+      z-index: 10001;
+    }
+    .game-close:hover { color: #ff6688; }
+    .game-instructions {
+      color: #8888bb;
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating sparkles -->
+  <script>
+    const sparkles = ['✨','💙','🐾','⭐','💎','🐱'];
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = sparkles[i % sparkles.length];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = Math.random() * 100 + 'vh';
+      el.style.animationDelay = Math.random() * 6 + 's';
+      el.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(el);
+    }
+  </script>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>DASHY</h1>
+    <div class="subtitle">Russian Blue Royalty 👑</div>
+    <div class="tagline">"I'm not bratty, I'm ✨ expressive ✨"</div>
+    <div class="arrow-down">🐾</div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>BRATTY 😤</span>
+      <span>SOFT 💙</span>
+      <span>CHAOTIC 🌪️</span>
+      <span>AFFECTIONATE 🥰</span>
+      <span>RUSSIAN BLUE 🇷🇺</span>
+      <span>PERFECT 💎</span>
+      <span>JUDGY 👀</span>
+      <span>BABY 🍼</span>
+      <span>UNHINGED 😈</span>
+      <span>GORGEOUS 😻</span>
+      <span>BRATTY 😤</span>
+      <span>SOFT 💙</span>
+      <span>CHAOTIC 🌪️</span>
+      <span>AFFECTIONATE 🥰</span>
+      <span>RUSSIAN BLUE 🇷🇺</span>
+      <span>PERFECT 💎</span>
+      <span>JUDGY 👀</span>
+      <span>BABY 🍼</span>
+      <span>UNHINGED 😈</span>
+      <span>GORGEOUS 😻</span>
+    </div>
+  </div>
+
+  <!-- Photo Collage -->
+  <section class="collage-section">
+    <h2>📸 The Gallery of Dashy 📸</h2>
+    <div class="collage" id="collage">
+      <div class="collage-item"><img src="photos/da330bc4-764e-4135-a888-e8050f2377fc.jpg" alt="Dashy"><div class="caption">couch king 👑</div></div>
+      <div class="collage-item"><img src="photos/1a0b9cbb-ec92-4580-9b1a-c32b9fbec4b1.jpg" alt="Dashy"><div class="caption">the cozy curl</div></div>
+      <div class="collage-item"><img src="photos/24f6695d-6ba0-448c-8ee2-69ef7bf3bcfa.jpg" alt="Dashy"><div class="caption">them paws tho 🐾</div></div>
+      <div class="collage-item"><img src="photos/d0f07801-b73b-45a7-b61f-f3d0c1315d57.jpg" alt="Dashy"><div class="caption">what do YOU want? 👀</div></div>
+      <div class="collage-item"><img src="photos/0cc8bfd2-7a94-4a98-a744-1ee810f7e879.jpg" alt="Dashy"><div class="caption">rug model 💅</div></div>
+      <div class="collage-item"><img src="photos/f290c3e8-4c0f-4683-90ef-89b3ccfb13c6.jpg" alt="Dashy"><div class="caption">blanket throne</div></div>
+      <div class="collage-item"><img src="photos/210c661e-b90c-4bff-8d84-f3cf3a60bba7.jpg" alt="Dashy"><div class="caption">approaching with intent 😈</div></div>
+      <div class="collage-item"><img src="photos/927312d9-7526-4097-ba42-e034d3c9f739.jpg" alt="Dashy"><div class="caption">bed hog hours 🛏️</div></div>
+      <div class="collage-item"><img src="photos/870d7e9b-8c86-46f8-b425-2bcab44fa07b.jpg" alt="Dashy"><div class="caption">excuse me sir, this is MY carrier</div></div>
+      <div class="collage-item"><img src="photos/cd2df955-ca12-4e62-9931-b778dffba5be.jpg" alt="Dashy"><div class="caption">sunbeam activated ☀️</div></div>
+      <div class="collage-item"><img src="photos/f1ca0ba0-84d3-4636-b2cf-cbe418d32d8b.jpg" alt="Dashy"><div class="caption">the sunbeam closeup</div></div>
+      <div class="collage-item"><img src="photos/d938897f-2aec-4632-9259-1339ffcd0cd0.jpg" alt="Dashy"><div class="caption">surveying his kingdom 🌆</div></div>
+      <div class="collage-item"><img src="photos/67f92497-305d-4279-a764-4a976ffd5ef7.jpg" alt="Dashy"><div class="caption">the judgement is upon you</div></div>
+      <div class="collage-item"><img src="photos/bf6105a3-6943-4c5e-bac6-1d8b012f8e21.jpg" alt="Dashy"><div class="caption">on the prowl 🐆</div></div>
+    </div>
+  </section>
+
+  <!-- About / Traits -->
+  <section class="about">
+    <h2>Know Your Dashy 🔍</h2>
+
+    <div class="trait-cards">
+      <div class="trait-card">
+        <div class="emoji">😤</div>
+        <h3>Maximum Brat</h3>
+        <p>Will scream at you for food he already has. Knocks things off tables with direct eye contact. No remorse. Ever.</p>
+      </div>
+      <div class="trait-card">
+        <div class="emoji">🥰</div>
+        <h3>Secret Softie</h3>
+        <p>After a full day of chaos, will curl up on your chest purring like a tiny motor. Denies this happened.</p>
+      </div>
+      <div class="trait-card">
+        <div class="emoji">👑</div>
+        <h3>Russian Royalty</h3>
+        <p>Silver-blue coat. Emerald eyes. The elegance of a diplomat. The behavior of a gremlin.</p>
+      </div>
+      <div class="trait-card">
+        <div class="emoji">🌪️</div>
+        <h3>3 AM Zoomies</h3>
+        <p>Somewhere between midnight and dawn, a switch flips. The apartment becomes a racetrack. Sleep is cancelled.</p>
+      </div>
+      <div class="trait-card">
+        <div class="emoji">👀</div>
+        <h3>The Judgement</h3>
+        <p>Has a stare that makes you question every life choice. Sits in doorways watching. Always watching.</p>
+      </div>
+      <div class="trait-card">
+        <div class="emoji">🍽️</div>
+        <h3>Food Critic</h3>
+        <p>Demands premium cuisine, sniffs it once, walks away. Returns 4 hours later outraged that it exists.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="number">∞</div>
+      <div class="label">Items Knocked Off Tables</div>
+    </div>
+    <div class="stat">
+      <div class="number">100%</div>
+      <div class="label">That Brat Energy</div>
+    </div>
+    <div class="stat">
+      <div class="number">11/10</div>
+      <div class="label">Overall Handsomeness</div>
+    </div>
+    <div class="stat">
+      <div class="number">0</div>
+      <div class="label">Regrets</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="paw-trail">🐾 🐾 🐾 🐾 🐾</div>
+    <p>Built with 💙 for the world's most beautiful brat</p>
+    <p style="margin-top: 0.5rem;">© Dashy Industries LLC (he owns everything anyway)</p>
+  </footer>
+
+  <!-- Meow button -->
+  <button class="meow-btn" onclick="meow()" title="boop" style="transform: scaleX(-1)">🐈‍⬛</button>
+
+  <!-- GAME 1: Midnight Zoomies (Konami Code) -->
+  <div class="game-overlay" id="zoomies-game">
+    <button class="game-close" onclick="closeGame('zoomies-game')">[ESC] ✕</button>
+    <div class="game-title">🌙 DASHY'S MIDNIGHT ZOOMIES 🌙</div>
+    <canvas id="zoomies-canvas" width="600" height="400"></canvas>
+    <div class="game-instructions">⬆️ JUMP &nbsp;|&nbsp; ⬇️ DUCK &nbsp;|&nbsp; SPACE knock stuff off tables for bonus points</div>
+  </div>
+
+  <!-- GAME 2: Space Invaders (10 meow clicks) -->
+  <div class="game-overlay" id="invaders-game">
+    <button class="game-close" onclick="closeGame('invaders-game')">[ESC] ✕</button>
+    <div class="game-title">🐱 DASHY VS. THE WORLD 🐱</div>
+    <canvas id="invaders-canvas" width="600" height="500"></canvas>
+    <div class="game-instructions">⬅️➡️ MOVE &nbsp;|&nbsp; SPACE shoot hairballs &nbsp;|&nbsp; Defeat the vacuums!</div>
+  </div>
+
+  <script>
+    const meows = ['meow!', 'MEOW.', 'mrrp?', '*hiss*', 'prrrr', 'mew~', 'FEED ME', 'no.', '*stare*', '*knocks thing off table*'];
+    let meowClickCount = 0;
+    let meowClickTimer = null;
+
+    function meow() {
+      const popup = document.createElement('div');
+      popup.className = 'meow-popup';
+      popup.textContent = meows[Math.floor(Math.random() * meows.length)];
+      popup.style.left = (Math.random() * 60 + 20) + 'vw';
+      popup.style.bottom = (Math.random() * 30 + 20) + 'vh';
+      document.body.appendChild(popup);
+      setTimeout(() => popup.remove(), 1500);
+
+      // Easter egg: 10 rapid clicks
+      meowClickCount++;
+      clearTimeout(meowClickTimer);
+      meowClickTimer = setTimeout(() => meowClickCount = 0, 2000);
+      if (meowClickCount >= 10) {
+        meowClickCount = 0;
+        launchInvaders();
+      }
+    }
+
+    // Random hover rotations
+    document.querySelectorAll('.collage-item').forEach(item => {
+      item.style.setProperty('--hover-rotate', (Math.random() * 8 - 4) + 'deg');
+    });
+
+    // === KONAMI CODE (still works too) ===
+    const konamiSequence = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
+    let konamiIndex = 0;
+    document.addEventListener('keydown', e => {
+      if (document.querySelector('.game-overlay.active')) return;
+      if (e.code === konamiSequence[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konamiSequence.length) {
+          konamiIndex = 0;
+          launchZoomies();
+        }
+      } else {
+        konamiIndex = 0;
+      }
+    });
+
+    // === CORNER HOVER EASTER EGGS ===
+    let cornerTimers = { bl: null, br: null };
+    const CORNER_SIZE = 80;
+    const CORNER_HOLD_MS = 2000;
+
+    document.addEventListener('mousemove', e => {
+      const x = e.clientX;
+      const y = e.clientY;
+      const winW = window.innerWidth;
+      const winH = window.innerHeight;
+      const inBottomLeft = x < CORNER_SIZE && y > winH - CORNER_SIZE;
+      const inBottomRight = x > winW - CORNER_SIZE && y > winH - CORNER_SIZE;
+
+      // Bottom-left → Zoomies
+      if (inBottomLeft) {
+        if (!cornerTimers.bl) {
+          cornerTimers.bl = setTimeout(() => {
+            if (!document.querySelector('.game-overlay.active')) launchZoomies();
+            cornerTimers.bl = null;
+          }, CORNER_HOLD_MS);
+          showCornerHint('bl');
+        }
+      } else {
+        if (cornerTimers.bl) { clearTimeout(cornerTimers.bl); cornerTimers.bl = null; hideCornerHint('bl'); }
+      }
+
+      // Bottom-right → Invaders
+      if (inBottomRight) {
+        if (!cornerTimers.br) {
+          cornerTimers.br = setTimeout(() => {
+            if (!document.querySelector('.game-overlay.active')) launchInvaders();
+            cornerTimers.br = null;
+          }, CORNER_HOLD_MS);
+          showCornerHint('br');
+        }
+      } else {
+        if (cornerTimers.br) { clearTimeout(cornerTimers.br); cornerTimers.br = null; hideCornerHint('br'); }
+      }
+    });
+
+    // Subtle paw hints when hovering corners
+    function showCornerHint(corner) {
+      let hint = document.getElementById('corner-hint-' + corner);
+      if (!hint) {
+        hint = document.createElement('div');
+        hint.id = 'corner-hint-' + corner;
+        hint.style.cssText = `position:fixed;bottom:10px;${corner==='bl'?'left':'right'}:10px;font-size:24px;opacity:0;transition:opacity 0.5s;z-index:200;pointer-events:none;`;
+        hint.textContent = corner === 'bl' ? '🐾' : '🐾';
+        document.body.appendChild(hint);
+      }
+      requestAnimationFrame(() => hint.style.opacity = '0.4');
+    }
+    function hideCornerHint(corner) {
+      const hint = document.getElementById('corner-hint-' + corner);
+      if (hint) hint.style.opacity = '0';
+    }
+
+    function closeGame(id) {
+      document.getElementById(id).classList.remove('active');
+      if (id === 'zoomies-game' && zoomiesRAF) cancelAnimationFrame(zoomiesRAF);
+      if (id === 'invaders-game' && invadersRAF) cancelAnimationFrame(invadersRAF);
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.game-overlay.active').forEach(g => {
+          g.classList.remove('active');
+        });
+        if (zoomiesRAF) cancelAnimationFrame(zoomiesRAF);
+        if (invadersRAF) cancelAnimationFrame(invadersRAF);
+      }
+    });
+
+    // ============================================================
+    // GAME 1: DASHY'S MIDNIGHT ZOOMIES — endless runner
+    // ============================================================
+    let zoomiesRAF = null;
+    function launchZoomies() {
+      const overlay = document.getElementById('zoomies-game');
+      overlay.classList.add('active');
+      const c = document.getElementById('zoomies-canvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      const GROUND = H - 60;
+      const GRAVITY = 0.6;
+
+      let dashy = { x: 80, y: GROUND, vy: 0, w: 40, h: 30, ducking: false };
+      let obstacles = [];
+      let particles = [];
+      let score = 0;
+      let speed = 4;
+      let frame = 0;
+      let gameOver = false;
+      let items = []; // knockable items on tables
+
+      const keys = {};
+      const gkd = e => { keys[e.code] = true; e.preventDefault(); };
+      const gku = e => { keys[e.code] = false; };
+      document.addEventListener('keydown', gkd);
+      document.addEventListener('keyup', gku);
+
+      const obstacleTypes = [
+        { emoji: '🧹', label: 'vacuum', w: 35, h: 35 },
+        { emoji: '🥒', label: 'cucumber', w: 30, h: 20 },
+        { emoji: '😴', label: 'sleeping human', w: 60, h: 25 },
+        { emoji: '💧', label: 'spray bottle', w: 25, h: 35 },
+      ];
+      const tableItems = ['🏺','☕','📱','🕯️','🪴','📚','🥛'];
+
+      function spawnObstacle() {
+        const type = obstacleTypes[Math.floor(Math.random() * obstacleTypes.length)];
+        obstacles.push({ x: W + 20, y: GROUND - type.h, ...type });
+        // Occasionally spawn a table with knockable item
+        if (Math.random() < 0.3) {
+          items.push({
+            x: W + 200 + Math.random() * 200,
+            tableY: GROUND,
+            emoji: tableItems[Math.floor(Math.random() * tableItems.length)],
+            knocked: false,
+            knockY: 0, knockVY: 0
+          });
+        }
+      }
+
+      function update() {
+        if (gameOver) return;
+        frame++;
+        score = Math.floor(frame / 5);
+        speed = 4 + Math.floor(frame / 500) * 0.5;
+
+        // Dashy physics
+        dashy.ducking = !!keys['ArrowDown'];
+        dashy.h = dashy.ducking ? 15 : 30;
+        if ((keys['ArrowUp'] || keys['Space']) && dashy.y >= GROUND) {
+          if (!keys['Space'] || dashy.y >= GROUND) dashy.vy = -12;
+        }
+        // Knock items with space
+        if (keys['Space']) {
+          items.forEach(item => {
+            if (!item.knocked && Math.abs(dashy.x - item.x) < 50 && dashy.y >= GROUND - 40) {
+              item.knocked = true;
+              item.knockVY = -8;
+              score += 50;
+              for (let i = 0; i < 5; i++) {
+                particles.push({ x: item.x, y: GROUND - 40, vx: (Math.random()-0.5)*4, vy: -Math.random()*5, life: 30, char: '✨' });
+              }
+            }
+          });
+        }
+
+        dashy.vy += GRAVITY;
+        dashy.y += dashy.vy;
+        if (dashy.y > GROUND) { dashy.y = GROUND; dashy.vy = 0; }
+
+        // Obstacles
+        if (frame % Math.max(40, 80 - Math.floor(frame/200)) === 0) spawnObstacle();
+        obstacles.forEach(o => o.x -= speed);
+        obstacles = obstacles.filter(o => o.x > -60);
+
+        // Items
+        items.forEach(it => {
+          it.x -= speed;
+          if (it.knocked) {
+            it.knockVY += 0.4;
+            it.knockY += it.knockVY;
+          }
+        });
+        items = items.filter(it => it.x > -60 && it.knockY < 200);
+
+        // Particles
+        particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.life--; });
+        particles = particles.filter(p => p.life > 0);
+
+        // Collision
+        obstacles.forEach(o => {
+          const dashRight = dashy.x + dashy.w;
+          const dashBottom = dashy.y;
+          const dashTop = dashy.y - dashy.h;
+          if (dashRight > o.x + 5 && dashy.x < o.x + o.w - 5 && dashBottom > o.y && dashTop < o.y + o.h) {
+            gameOver = true;
+          }
+        });
+      }
+
+      function draw() {
+        // Night sky
+        ctx.fillStyle = '#0a0a2e';
+        ctx.fillRect(0, 0, W, H);
+
+        // Stars
+        for (let i = 0; i < 30; i++) {
+          const sx = (i * 137 + frame * 0.2) % W;
+          const sy = (i * 97) % (GROUND - 40);
+          ctx.fillStyle = `rgba(255,255,255,${0.3 + Math.sin(frame*0.05+i)*0.3})`;
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+
+        // Moon
+        ctx.font = '30px serif';
+        ctx.fillText('🌙', W - 80, 50);
+
+        // Ground
+        ctx.fillStyle = '#1a1a4e';
+        ctx.fillRect(0, GROUND, W, H - GROUND);
+        ctx.strokeStyle = '#3a3a7e';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, GROUND);
+        ctx.lineTo(W, GROUND);
+        ctx.stroke();
+
+        // Furniture silhouettes in bg
+        ctx.fillStyle = '#151540';
+        ctx.fillRect((frame * 0.5) % (W+200) - 200, GROUND - 50, 80, 50);
+        ctx.fillRect((frame * 0.5 + 300) % (W+200) - 200, GROUND - 70, 60, 70);
+
+        // Table items
+        items.forEach(it => {
+          // Draw table
+          ctx.fillStyle = '#2a2a5e';
+          ctx.fillRect(it.x - 20, GROUND - 35, 50, 5);
+          ctx.fillRect(it.x - 15, GROUND - 30, 5, 30);
+          ctx.fillRect(it.x + 20, GROUND - 30, 5, 30);
+          // Draw item
+          ctx.font = '20px serif';
+          ctx.fillText(it.emoji, it.x - 5, GROUND - 40 + it.knockY);
+        });
+
+        // Obstacles
+        obstacles.forEach(o => {
+          ctx.font = `${o.h}px serif`;
+          ctx.fillText(o.emoji, o.x, o.y + o.h);
+        });
+
+        // Dashy
+        const dashEmoji = dashy.ducking ? '🐈‍⬛' : (dashy.vy < 0 ? '🙀' : '🐈‍⬛');
+        ctx.font = `${dashy.h + 5}px serif`;
+        ctx.save();
+        ctx.translate(dashy.x + dashy.w/2, dashy.y);
+        ctx.scale(-1, 1);
+        ctx.fillText(dashEmoji, 0, 0);
+        ctx.restore();
+
+        // Zoomie trail
+        if (!gameOver && dashy.y >= GROUND - 5) {
+          for (let i = 1; i <= 3; i++) {
+            ctx.globalAlpha = 0.3 - i * 0.08;
+            ctx.fillText('💨', dashy.x - i * 20, dashy.y);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Particles
+        particles.forEach(p => {
+          ctx.globalAlpha = p.life / 30;
+          ctx.font = '14px serif';
+          ctx.fillText(p.char, p.x, p.y);
+        });
+        ctx.globalAlpha = 1;
+
+        // Score
+        ctx.fillStyle = '#7eb8ff';
+        ctx.font = '24px Bangers, cursive';
+        ctx.fillText(`Score: ${score}`, 20, 35);
+        ctx.font = '14px Comic Neue, sans-serif';
+        ctx.fillStyle = '#8888bb';
+        ctx.fillText(`Speed: ${speed.toFixed(1)}`, 20, 55);
+
+        // Game over
+        if (gameOver) {
+          ctx.fillStyle = 'rgba(10,10,46,0.8)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#7eb8ff';
+          ctx.font = '48px Bangers, cursive';
+          ctx.textAlign = 'center';
+          ctx.fillText('ZOOMIES OVER!', W/2, H/2 - 30);
+          ctx.font = '28px Bangers, cursive';
+          ctx.fillText(`Score: ${score}`, W/2, H/2 + 20);
+          ctx.font = '18px Comic Neue, sans-serif';
+          ctx.fillStyle = '#8888bb';
+          ctx.fillText('Press ENTER to zoom again', W/2, H/2 + 60);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      function gameLoop() {
+        if (!overlay.classList.contains('active')) {
+          document.removeEventListener('keydown', gkd);
+          document.removeEventListener('keyup', gku);
+          return;
+        }
+        update();
+        draw();
+        if (gameOver && keys['Enter']) {
+          // Reset
+          dashy = { x: 80, y: GROUND, vy: 0, w: 40, h: 30, ducking: false };
+          obstacles = []; particles = []; items = [];
+          score = 0; speed = 4; frame = 0; gameOver = false;
+        }
+        zoomiesRAF = requestAnimationFrame(gameLoop);
+      }
+      if (zoomiesRAF) cancelAnimationFrame(zoomiesRAF);
+      gameLoop();
+    }
+
+    // ============================================================
+    // GAME 2: DASHY VS. THE WORLD — space invaders
+    // ============================================================
+    let invadersRAF = null;
+    function launchInvaders() {
+      const overlay = document.getElementById('invaders-game');
+      overlay.classList.add('active');
+      const c = document.getElementById('invaders-canvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      let dashy = { x: W/2, y: H - 50, w: 40, speed: 5 };
+      let hairballs = [];
+      let enemies = [];
+      let enemyBullets = [];
+      let particles = [];
+      let powerups = [];
+      let score = 0;
+      let lives = 9; // cats have 9 lives!
+      let wave = 1;
+      let gameOver = false;
+      let catnipMode = 0; // frames remaining
+      let shieldHits = 0;
+
+      const keys = {};
+      const ikd = e => { keys[e.code] = true; e.preventDefault(); };
+      const iku = e => { keys[e.code] = false; };
+      document.addEventListener('keydown', ikd);
+      document.addEventListener('keyup', iku);
+
+      const enemyTypes = [
+        { emoji: '🧹', hp: 1, pts: 10, label: 'vacuum' },
+        { emoji: '🥒', hp: 1, pts: 15, label: 'cucumber' },
+        { emoji: '💧', hp: 2, pts: 20, label: 'spray bottle' },
+        { emoji: '🚿', hp: 3, pts: 30, label: 'bath time' },
+        { emoji: '🏥', hp: 4, pts: 50, label: 'the vet' },
+      ];
+      const powerupTypes = [
+        { emoji: '🌿', label: 'catnip', effect: 'rapid' },
+        { emoji: '📦', label: 'box', effect: 'shield' },
+        { emoji: '🔴', label: 'laser pointer', effect: 'beam' },
+      ];
+
+      function spawnWave() {
+        const rows = Math.min(3 + Math.floor(wave / 2), 5);
+        const cols = Math.min(6 + wave, 10);
+        for (let r = 0; r < rows; r++) {
+          for (let cl = 0; cl < cols; cl++) {
+            const typeIdx = Math.min(r, enemyTypes.length - 1);
+            const type = enemyTypes[Math.min(typeIdx, Math.floor(wave/2))];
+            enemies.push({
+              x: 60 + cl * 52,
+              y: 40 + r * 45,
+              ...type,
+              hp: type.hp,
+              dir: 1,
+            });
+          }
+        }
+      }
+
+      spawnWave();
+      let shootCooldown = 0;
+      let enemyMoveTimer = 0;
+      let enemySpeed = 1;
+      let frame = 0;
+
+      function update() {
+        if (gameOver) return;
+        frame++;
+
+        // Move Dashy
+        if (keys['ArrowLeft']) dashy.x -= dashy.speed;
+        if (keys['ArrowRight']) dashy.x += dashy.speed;
+        dashy.x = Math.max(20, Math.min(W - 20, dashy.x));
+
+        // Shoot
+        shootCooldown--;
+        const cooldownTime = catnipMode > 0 ? 5 : 15;
+        if (keys['Space'] && shootCooldown <= 0) {
+          hairballs.push({ x: dashy.x, y: dashy.y - 15, vy: -8 });
+          shootCooldown = cooldownTime;
+        }
+        if (catnipMode > 0) catnipMode--;
+
+        // Hairballs
+        hairballs.forEach(b => b.y += b.vy);
+        hairballs = hairballs.filter(b => b.y > -10);
+
+        // Enemy movement
+        enemyMoveTimer++;
+        if (enemyMoveTimer > Math.max(10, 30 - wave * 2)) {
+          enemyMoveTimer = 0;
+          let hitEdge = false;
+          enemies.forEach(e => {
+            e.x += 15 * e.dir;
+            if (e.x > W - 30 || e.x < 30) hitEdge = true;
+          });
+          if (hitEdge) {
+            enemies.forEach(e => { e.dir *= -1; e.y += 15; });
+          }
+        }
+
+        // Enemy shooting
+        if (frame % Math.max(20, 60 - wave * 5) === 0 && enemies.length > 0) {
+          const shooter = enemies[Math.floor(Math.random() * enemies.length)];
+          enemyBullets.push({ x: shooter.x, y: shooter.y + 20, vy: 4 });
+        }
+        enemyBullets.forEach(b => b.y += b.vy);
+        enemyBullets = enemyBullets.filter(b => b.y < H + 10);
+
+        // Collision: hairballs vs enemies
+        hairballs.forEach(b => {
+          enemies.forEach(e => {
+            if (Math.abs(b.x - e.x) < 22 && Math.abs(b.y - e.y) < 22) {
+              e.hp--;
+              b.y = -100;
+              if (e.hp <= 0) {
+                score += e.pts;
+                for (let i = 0; i < 6; i++) {
+                  particles.push({ x: e.x, y: e.y, vx: (Math.random()-0.5)*6, vy: (Math.random()-0.5)*6, life: 25, char: '💥' });
+                }
+                // Chance to drop powerup
+                if (Math.random() < 0.15) {
+                  const pu = powerupTypes[Math.floor(Math.random() * powerupTypes.length)];
+                  powerups.push({ x: e.x, y: e.y, vy: 2, ...pu });
+                }
+                e.x = -999;
+              }
+            }
+          });
+        });
+        enemies = enemies.filter(e => e.x > -900);
+
+        // Collision: enemy bullets vs Dashy
+        enemyBullets.forEach(b => {
+          if (Math.abs(b.x - dashy.x) < 20 && Math.abs(b.y - dashy.y) < 20) {
+            if (shieldHits > 0) {
+              shieldHits--;
+              b.y = 9999;
+            } else {
+              lives--;
+              b.y = 9999;
+              if (lives <= 0) gameOver = true;
+            }
+          }
+        });
+
+        // Collision: enemies reach bottom
+        enemies.forEach(e => {
+          if (e.y > H - 80) gameOver = true;
+        });
+
+        // Powerups
+        powerups.forEach(p => p.y += p.vy);
+        powerups.forEach(p => {
+          if (Math.abs(p.x - dashy.x) < 25 && Math.abs(p.y - dashy.y) < 25) {
+            if (p.effect === 'rapid') catnipMode = 300;
+            if (p.effect === 'shield') shieldHits += 3;
+            if (p.effect === 'beam') {
+              // Laser beam destroys column
+              enemies.forEach(e => {
+                if (Math.abs(e.x - dashy.x) < 30) { e.hp = 0; score += e.pts; e.x = -999; }
+              });
+              enemies = enemies.filter(e => e.x > -900);
+            }
+            p.y = 9999;
+            for (let i = 0; i < 8; i++) {
+              particles.push({ x: p.x, y: p.y, vx: (Math.random()-0.5)*5, vy: (Math.random()-0.5)*5, life: 20, char: '✨' });
+            }
+          }
+        });
+        powerups = powerups.filter(p => p.y < H + 10);
+
+        // Particles
+        particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life--; });
+        particles = particles.filter(p => p.life > 0);
+
+        // Next wave
+        if (enemies.length === 0) {
+          wave++;
+          spawnWave();
+        }
+      }
+
+      function draw() {
+        ctx.fillStyle = '#0a0a2e';
+        ctx.fillRect(0, 0, W, H);
+
+        // Stars
+        for (let i = 0; i < 40; i++) {
+          const sx = (i * 151) % W;
+          const sy = (i * 89) % H;
+          ctx.fillStyle = `rgba(255,255,255,${0.2 + Math.sin(frame*0.03+i)*0.2})`;
+          ctx.fillRect(sx, sy, 1.5, 1.5);
+        }
+
+        // Enemies
+        enemies.forEach(e => {
+          ctx.font = '28px serif';
+          ctx.fillText(e.emoji, e.x - 14, e.y + 10);
+          // HP bar for tough enemies
+          if (e.hp > 1) {
+            ctx.fillStyle = '#ff4466';
+            ctx.fillRect(e.x - 12, e.y - 18, 24, 3);
+            ctx.fillStyle = '#44ff66';
+            ctx.fillRect(e.x - 12, e.y - 18, 24 * (e.hp / enemyTypes[Math.min(enemyTypes.length-1, Math.floor(wave/2))].hp), 3);
+          }
+        });
+
+        // Enemy bullets
+        enemyBullets.forEach(b => {
+          ctx.font = '16px serif';
+          ctx.fillText('💦', b.x - 8, b.y);
+        });
+
+        // Powerups
+        powerups.forEach(p => {
+          ctx.font = '22px serif';
+          ctx.globalAlpha = 0.7 + Math.sin(frame * 0.1) * 0.3;
+          ctx.fillText(p.emoji, p.x - 11, p.y + 8);
+          ctx.globalAlpha = 1;
+        });
+
+        // Hairballs
+        hairballs.forEach(b => {
+          ctx.font = '14px serif';
+          ctx.fillText('🟤', b.x - 7, b.y);
+        });
+
+        // Dashy
+        ctx.font = '36px serif';
+        ctx.save();
+        ctx.translate(dashy.x, dashy.y + 12);
+        ctx.scale(-1, 1);
+        ctx.fillText('🐈‍⬛', -18, 0);
+        ctx.restore();
+
+        // Shield glow
+        if (shieldHits > 0) {
+          ctx.strokeStyle = `rgba(126, 184, 255, ${0.4 + Math.sin(frame*0.1)*0.2})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(dashy.x, dashy.y, 25, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.font = '10px Bangers';
+          ctx.fillStyle = '#7eb8ff';
+          ctx.fillText(`📦×${shieldHits}`, dashy.x - 12, dashy.y - 30);
+        }
+
+        // Catnip indicator
+        if (catnipMode > 0) {
+          ctx.fillStyle = '#44ff88';
+          ctx.font = '12px Bangers, cursive';
+          ctx.fillText(`🌿 CATNIP MODE! ${Math.ceil(catnipMode/60)}s`, dashy.x - 40, dashy.y + 35);
+        }
+
+        // Particles
+        particles.forEach(p => {
+          ctx.globalAlpha = p.life / 25;
+          ctx.font = '16px serif';
+          ctx.fillText(p.char, p.x, p.y);
+        });
+        ctx.globalAlpha = 1;
+
+        // HUD
+        ctx.fillStyle = '#7eb8ff';
+        ctx.font = '22px Bangers, cursive';
+        ctx.fillText(`Score: ${score}`, 15, 30);
+        ctx.fillText(`Wave: ${wave}`, W/2 - 30, 30);
+        ctx.fillStyle = '#ff6688';
+        ctx.fillText(`Lives: ${'🐈‍⬛'.repeat(Math.min(lives, 9))}`, 15, H - 15);
+
+        // Game over
+        if (gameOver) {
+          ctx.fillStyle = 'rgba(10,10,46,0.85)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#ff6688';
+          ctx.font = '48px Bangers, cursive';
+          ctx.textAlign = 'center';
+          ctx.fillText('GAME OVER', W/2, H/2 - 40);
+          ctx.fillStyle = '#7eb8ff';
+          ctx.font = '28px Bangers, cursive';
+          ctx.fillText(`Score: ${score} | Wave: ${wave}`, W/2, H/2 + 10);
+          ctx.font = '18px Comic Neue, sans-serif';
+          ctx.fillStyle = '#8888bb';
+          ctx.fillText('Press ENTER to try again', W/2, H/2 + 50);
+          ctx.textAlign = 'left';
+        }
+      }
+
+      function gameLoop() {
+        if (!overlay.classList.contains('active')) {
+          document.removeEventListener('keydown', ikd);
+          document.removeEventListener('keyup', iku);
+          return;
+        }
+        update();
+        draw();
+        if (gameOver && keys['Enter']) {
+          dashy = { x: W/2, y: H - 50, w: 40, speed: 5 };
+          hairballs = []; enemies = []; enemyBullets = [];
+          particles = []; powerups = [];
+          score = 0; lives = 9; wave = 1;
+          gameOver = false; catnipMode = 0; shieldHits = 0;
+          frame = 0; enemyMoveTimer = 0;
+          spawnWave();
+        }
+        invadersRAF = requestAnimationFrame(gameLoop);
+      }
+      if (invadersRAF) cancelAnimationFrame(invadersRAF);
+      gameLoop();
+    }
+  </script>
+
+</body>
+</html>
